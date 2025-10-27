@@ -99,6 +99,9 @@ def global_to_ego(ego2world, p_global):
     return p_ego
 
 
+import re
+
+
 def extract_trajectory(answer: str) -> List[List[float]]:
     # Try to extract [[x1,y1], [x2,y2], ...]
     try:
@@ -231,12 +234,12 @@ async def infer(data: InferenceInputs) -> InferenceOutputs:
     cam_front = imgs_dict["CAM_FRONT"]
     cam_front_right = imgs_dict["CAM_FRONT_RIGHT"]
     cam_front_left = imgs_dict["CAM_FRONT_LEFT"]
-    base64_image = numpy_image_to_base64(cam_front)
+    base64_image = numpy_image_to_base64(cam_front, convert_to_gray=args.ablation_gray)
     right_base64_image = numpy_image_to_base64(
-        cam_front_right
+        cam_front_right, convert_to_gray=args.ablation_gray
     )
     left_base64_image = numpy_image_to_base64(
-        cam_front_left
+        cam_front_left, convert_to_gray=args.ablation_gray
     )
 
     canbus_signal = np.array(data.canbus)
@@ -255,11 +258,9 @@ async def infer(data: InferenceInputs) -> InferenceOutputs:
     # Save back to file
     np.save(file_path, updated_positions)  # Save as .npy file
 
-    print(
-        f"Current canbus_signal[0:3] added, new shape is {updated_positions.shape}")
+    print(f"Current canbus_signal[0:3] added, new shape is {updated_positions.shape}")
 
-    canbus_position = global_to_ego(
-        np.array(data.ego2world), canbus_signal[:3])
+    canbus_position = global_to_ego(np.array(data.ego2world), canbus_signal[:3])
     canbus_signal[:3] = canbus_position
 
     with open(ego_status_path, "r") as f:

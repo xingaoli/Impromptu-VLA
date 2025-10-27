@@ -3,8 +3,8 @@ import json
 import argparse
 from tqdm import tqdm
 arg = argparse.ArgumentParser()
-arg.add_argument('--data_root', type=str, default='./ImpromptuData')
-arg.add_argument('--split', type=str, default='train', choices=['train', 'val'])
+arg.add_argument('--data_root', type=str, default='./data/ImpromptuData')
+arg.add_argument('--split', type=str, default='val', choices=['train', 'val'])
 args = arg.parse_args()
 data_root = args.data_root
 split = args.split
