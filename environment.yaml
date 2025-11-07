@@ -69,7 +69,7 @@ dependencies:
       - ffmpy==0.6.0
       - filelock==3.18.0
       - fire==0.7.0
-      - flashinfer-python==0.2.6.post1
+      - flashinfer-python
       - fonttools==4.58.4
       - frozenlist==1.7.0
       - fsspec==2025.3.0
@@ -99,7 +99,7 @@ dependencies:
       - lazy-loader==0.4
       - librosa==0.11.0
       - litellm==1.73.6
-      - llamafactory==0.9.3.dev0
+      - llamafactory==0.9.3
       - llguidance==0.7.30
       - llvmlite==0.44.0
       - lxml==6.0.0

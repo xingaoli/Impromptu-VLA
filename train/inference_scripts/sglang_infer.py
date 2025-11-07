@@ -2,7 +2,7 @@ import os
 import json
 import time
 from io import BytesIO
-os.environ["DISABLE_VERSION_CHECK"] = "1"
+os.environ["DISABLE_VERSION_CHECK"] = "0"
 import fire
 import asyncio
 import base64
@@ -64,7 +64,7 @@ def main(
             top_k=top_k,
             max_new_tokens=max_new_tokens,
             repetition_penalty=repetition_penalty,
-            trust_remote_code=True
+            trust_remote_code=True,
         )
     )
     training_args = Seq2SeqTrainingArguments(output_dir="dummy_dir")
@@ -85,7 +85,8 @@ def main(
             
             new_multi_modal_data = []
             # convert to bytes
-            for mm_data in multi_modal_data:
+            for _, mm_data in multi_modal_data.items():
+                mm_data = mm_data[0]
                 mm_data : Image.Image
                 
                 # Convert image to bytes
@@ -133,7 +134,7 @@ def main(
         "disable_cuda_graph": disable_cuda_graph,
         "chunked_prefill_size": -1,
         "log_level": "INFO",
-        "disable_radix_cache": True
+        "disable_radix_cache": True,
     }
 
     llm = sgl.Engine(**engine_kwargs)

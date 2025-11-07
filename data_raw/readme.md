@@ -7,3 +7,7 @@
 - idd:https://idd.insaan.iiit.ac.in/dataset/download/
 - mapillary_sls:https://www.mapillary.com/dataset/places
 - waymo:https://waymo.com/open/data/perception/
+
+
+先把以上数据集都下载下来放到这个目录下，然后运行针对waymo和map数据集的脚本，
+处理完以后再将这个目录下的数据集链接到data_qa_generate开始生成qa数据

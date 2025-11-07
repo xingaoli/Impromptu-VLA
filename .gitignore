@@ -14,3 +14,9 @@ ImpromptuData
 !ds_z3_config.json
 !ds_z2_config.json
 trash/
+
+.idea
+cache
+ckpts
+data
+extra_package

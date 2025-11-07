@@ -1,0 +1,7 @@
+model_name_or_path: ckpts/ImpromptuVLAModel/3B_AD_finetune
+#adapter_name_or_path: output/InternVL2_5-8B-MPO-hf/qlora-sft-self-cognition-adapter
+template: qwen2_vl
+infer_backend: huggingface  # choices: [huggingface, vllm, sglang]
+trust_remote_code: true
+# quantization_bit: 4  # choices: [8 (bnb/hqq/eetq), 4 (bnb/hqq), 3 (hqq), 2 (hqq)]
+# quantization_method: bnb  # choices: [bnb, hqq, eetq]
