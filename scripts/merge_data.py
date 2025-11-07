@@ -3,7 +3,7 @@ import json
 import argparse
 arg = argparse.ArgumentParser()
 arg.add_argument('--data_root', type=str, default='./data')
-arg.add_argument('--split', type=str, default='train', choices=['train', 'val'])
+arg.add_argument('--split', type=str, default='val', choices=['train', 'val'])
 arg.add_argument('--output_dir', type=str, default='jsons')
 args = arg.parse_args()
 data_root = args.data_root

@@ -2,7 +2,15 @@ from typing import List, Tuple, Union, Dict
 
 import numpy as np
 from shapely.geometry import LineString
-from numpy.typing import NDArray
+# from numpy.typing import NDArray
+
+# 替换为：
+try:
+    from numpy.typing import NDArray
+except ImportError:
+    NDArray = np.ndarray  # 回退到普通ndarray
+
+# 或者如果只是几处使用，直接注释掉导入，修改函数签名
 
 from mmcv.parallel import DataContainer as DC
 from mmdet.datasets.builder import PIPELINES

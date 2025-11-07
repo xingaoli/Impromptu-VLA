@@ -2,7 +2,7 @@ import os
 import json
 import time
 from io import BytesIO
-os.environ["DISABLE_VERSION_CHECK"] = "1"
+# os.environ["DISABLE_VERSION_CHECK"] = "0"
 import fire
 import asyncio
 import base64
@@ -20,6 +20,7 @@ from PIL import Image
 from sglang.srt.openai_api.protocol import ChatCompletionRequest
 from sglang.srt.server_args import ServerArgs
 from sglang.srt.openai_api.adapter import v1_chat_generate_request
+import sys
 
 
 if is_in_ci():
@@ -85,7 +86,8 @@ def main(
             
             new_multi_modal_data = []
             # convert to bytes
-            for mm_data in multi_modal_data:
+            for _, mm_data in multi_modal_data.items():
+                mm_data = mm_data[0]
                 mm_data : Image.Image
                 
                 # Convert image to bytes

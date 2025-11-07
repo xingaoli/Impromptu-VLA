@@ -1,0 +1,61 @@
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="aaaaaap/ImpromptuVLAModel",
+    allow_patterns=[
+        "7B_Base_finetune/added_tokens.json",
+        "7B_Base_finetune/chat_template.json",
+        "7B_Base_finetune/config.json",
+        "7B_Base_finetune/generation_config.json",
+        "7B_Base_finetune/latest",
+        "7B_Base_finetune/merges.txt",
+        "7B_Base_finetune/model*.safetensors*",  # 匹配所有模型权重文件
+        "7B_Base_finetune/preprocessor_config.json",
+        "7B_Base_finetune/rng_state_*.pth",
+        "7B_Base_finetune/scheduler.pt",
+        "7B_Base_finetune/special_tokens_map.json",
+        "7B_Base_finetune/tokenizer.json",
+        "7B_Base_finetune/tokenizer_config.json",
+        "7B_Base_finetune/trainer_state.json",
+        "7B_Base_finetune/training_args.bin",
+        "7B_Base_finetune/vocab.json",
+        "7B_Base_finetune/zero_to_fp32.py",
+
+        "7B_AD/added_tokens.json",
+        "7B_AD/chat_template.json",
+        "7B_AD/config.json",
+        "7B_AD/generation_config.json",
+        "7B_AD/latest",
+        "7B_AD/merges.txt",
+        "7B_AD/model*.safetensors*",  # 匹配所有模型权重文件
+        "7B_AD/preprocessor_config.json",
+        "7B_AD/rng_state_*.pth",
+        "7B_AD/scheduler.pt",
+        "7B_AD/special_tokens_map.json",
+        "7B_AD/tokenizer.json",
+        "7B_AD/tokenizer_config.json",
+        "7B_AD/trainer_state.json",
+        "7B_AD/training_args.bin",
+        "7B_AD/vocab.json",
+        "7B_AD/zero_to_fp32.py",
+
+        "7B_AD_finetune/added_tokens.json",
+        "7B_AD_finetune/chat_template.json",
+        "7B_AD_finetune/config.json",
+        "7B_AD_finetune/generation_config.json",
+        "7B_AD_finetune/latest",
+        "7B_AD_finetune/merges.txt",
+        "7B_AD_finetune/model*.safetensors*",  # 匹配所有模型权重文件
+        "7B_AD_finetune/preprocessor_config.json",
+        "7B_AD_finetune/rng_state_*.pth",
+        "7B_AD_finetune/scheduler.pt",
+        "7B_AD_finetune/special_tokens_map.json",
+        "7B_AD_finetune/tokenizer.json",
+        "7B_AD_finetune/tokenizer_config.json",
+        "7B_AD_finetune/trainer_state.json",
+        "7B_AD_finetune/training_args.bin",
+        "7B_AD_finetune/vocab.json",
+        "7B_AD_finetune/zero_to_fp32.py",
+    ],
+    local_dir="./ckpt/ImpromptuVLAModel/"
+)

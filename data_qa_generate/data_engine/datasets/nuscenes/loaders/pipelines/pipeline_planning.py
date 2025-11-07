@@ -337,13 +337,15 @@ class PromptNuScenesPlanning(PromptNuScenesBlueprint):
             ego2global_i = transform_matrix(pose_record_i["translation"], Quaternion(pose_record_i["rotation"]), inverse=False)
             sensor2ego_i = transform_matrix(cs_record_i["translation"], Quaternion(cs_record_i["rotation"]), inverse=False)
             pose_mat_i = ego2global_i.dot(sensor2ego_i)
-            ego_all_trajs[i] = pose_mat_i[:3, 3]
+            ego_all_trajs[i] = pose_mat_i[:3, 3] # global坐标系sensor的位置轨迹
+
         ego_all_trajs = ego_all_trajs - np.array(pose_record['translation'])
-        rot_mat = Quaternion(pose_record['rotation']).inverse.rotation_matrix
+        rot_mat = Quaternion(pose_record['rotation']).inverse.rotation_matrix # ego坐标系下sensor的位置轨迹
         ego_all_trajs = np.dot(rot_mat, ego_all_trajs.T).T
-        ego_all_trajs = ego_all_trajs - np.array(cs_record['translation'])
-        rot_mat = Quaternion(cs_record['rotation']).inverse.rotation_matrix
+        ego_all_trajs = ego_all_trajs - np.array(cs_record['translation']) 
+        rot_mat = Quaternion(cs_record['rotation']).inverse.rotation_matrix # lidar坐标系下的lidar的位置轨迹（跟标准nuscenes一样）
         ego_all_trajs = np.dot(rot_mat, ego_all_trajs.T).T
+
         ego_all_trajs = ego_all_trajs[:, :2]
         ego_all_trajs = np.round(ego_all_trajs, 3) # round to 3 decimal places
         
@@ -408,7 +410,7 @@ class PromptNuScenesPlanning(PromptNuScenesBlueprint):
         
         elif self.mode == "x-y":
             rightward, forward = ego_poses_future[:, 0], ego_poses_future[:, 1]
-            x, y = forward, -rightward
+            x, y = forward, -rightward  # 这里变成了在lidar坐标系逆时针旋转90度下描述未来3s lidar的位置坐标，严格来说不是自车坐标系
             x, y = np.round(x, 2), np.round(y, 2)
             out_string += "Predicted future movement details for the next 3 seconds (sampled at 0.5-second intervals), including BEV location in x and y directions (in meters). Positive x means forward direction while positive y means leftwards. The output is formatted as [x, y]: "
         
@@ -499,7 +501,7 @@ class PromptNuScenesPlanning(PromptNuScenesBlueprint):
                 elif self.mode == 'x-y':
                     forward, leftward = traj_reps[:, 0], traj_reps[:, 1]
                     trajs = torch.concatenate([-leftward[..., None], forward[..., None]], dim=-1)  # [6, 2]
-                
+                    # 这里和之前处理prompt时对齐，需要把预测出来的轨迹坐标再变回原始标准lidar坐标系下表示
                 else:
                     raise NotImplementedError(f"Mode {self.mode} not implemented.")
                 

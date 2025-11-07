@@ -1,6 +1,6 @@
 #!/bin/bash
 
-WORK_DIR="/home/xingao/code/Impromptu-VLA/data/ImpromptuData/idd"
+WORK_DIR="/home/xingao/code/Impromptu-VLA/data/ImpromptuData/once"
 
 cd "$WORK_DIR" || exit 1
 

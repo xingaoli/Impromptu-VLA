@@ -1,1 +1,1 @@
-nohup ./pycharm > /dev/null 2>&1 &
+nohup bash tools/download_retry.sh > tools/output.log 2>&1 &

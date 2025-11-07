@@ -158,7 +158,7 @@ dmypy.json
 output/
 test/
 ckpts/
-ckpts
+ckpt/
 
 # work_dirs
 **/work_dirs
