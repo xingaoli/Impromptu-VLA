@@ -1,6 +1,8 @@
 *.json
 *.jsonl
 *.pkl
+*.ipynb
+
 **/__pycache__/
 !nuscenes_test.json
 !nuscenes_train.json

@@ -3,6 +3,12 @@ import json
 import re
 import numpy as np
 
+
+# pred = pickle.load(open("../output/format_data/b2d_impromptu_pred.pkl", 'rb'))
+# gt = pickle.load(open("../output/format_data/b2d_infos_val_vis_format_w_id.pkl", 'rb'))
+#
+# print()
+
 # parse the matches into a list of tuples
 def trajs_str_to_trajs(trajs_str, mode):
     try:
@@ -73,10 +79,10 @@ def trajs_str_to_trajs(trajs_str, mode):
         print(f"Error parsing trajectory: {trajs_str}")
     return trajs
 
-gt_data = pickle.load(open("b2d_infos_val_vis_format_w_id.pkl", "rb"))
+gt_data = pickle.load(open("../output/format_data/b2d_infos_val_vis_format_w_id.pkl", "rb"))
 # 加载 .jsonl
 b2d_pred_data = []
-with open("test_b2d_one_scenario_AD_finetune.jsonl", "r", encoding="utf-8") as f:
+with open("../output/inference/trajs/test_b2d_one_scenario_AD_finetune.jsonl", "r", encoding="utf-8") as f:
     for line in f:
         if line.strip():
             b2d_pred_data.append(json.loads(line))
@@ -85,7 +91,7 @@ for i in range(len(gt_data)):
     assert b2d_pred_data[i]['id'] == gt_data[i]['sample_token']
 
     traj = trajs_str_to_trajs(b2d_pred_data[i]['predict'], 'x-y')[0]
-    gt_data[i]['ego_fut_traj'] = traj
+    gt_data[i]['ego_fut_trajs'] = traj
 
-with open("b2d_impromptu_pred.pkl", 'wb') as f:
+with open("../output/format_data/b2d_impromptu_pred.pkl", 'wb') as f:
     pickle.dump(gt_data, f)
