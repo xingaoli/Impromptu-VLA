@@ -10,6 +10,8 @@ import seaborn as sns
 from collections import Counter
 import warnings
 import json
+import random
+import copy
 
 # 方法2：指定具体字体文件
 plt.rcParams['font.sans-serif'].insert(0, "AR PL UMing CN")
@@ -330,11 +332,26 @@ class SemanticCategoryCluster:
                 for category in cluster_info['categories']:
                     print(f"   📝 {category}")
 
+    def get_merge_list(self, categories):
+        unique_label = set(self.cluster_labels)
+        cluster_label2sample_idx = {}
+        for v in unique_label:
+            cluster_label2sample_idx.update({int(v): []})
+
+        for i, v in enumerate(self.cluster_labels):
+            cluster_label2sample_idx[v].append(int(i))
+
+        cluster_label2sample = copy.deepcopy(cluster_label2sample_idx)
+        for k, v in cluster_label2sample.items():
+            cluster_label2sample[k] = [categories[i] for i in v]
+
+        return cluster_label2sample_idx
+
 
 # 使用示例
 def main():
     # 您的驾驶场景类别
-    categories = json.load(open("../output/qa_generate/semantic_category1011.json", 'r'))
+    categories = json.load(open("../output/qa_generate/semantic_category_analysis4000.json", 'r'))
 
     # 初始化聚类器
     cluster_analyzer = SemanticCategoryCluster(model_name='../ckpts/all-mpnet-base-v2')
@@ -344,11 +361,15 @@ def main():
     reduced_embeddings = cluster_analyzer.reduce_dimensionality(n_components=min(5, len(categories) - 1))
     cluster_labels = cluster_analyzer.perform_clustering(min_cluster_size=2)
 
-    # 可视化结果
-    cluster_analyzer.visualize_clusters(save_path='driving_clusters.png')
+    merge_list = cluster_analyzer.get_merge_list(categories)
 
-    # 生成归并建议
-    cluster_analyzer.get_merge_recommendations(similarity_threshold=0.6)
+    # json.dump(merge_list, open("../output/qa_generate/cluster_merge_list.json", "w"), indent=4)
+
+    # # 可视化结果
+    # cluster_analyzer.visualize_clusters(save_path='output/vis/driving_clusters_w_analysis.png')
+    #
+    # # 生成归并建议
+    # cluster_analyzer.get_merge_recommendations(similarity_threshold=0.6)
 
 
 if __name__ == "__main__":
