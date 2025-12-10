@@ -1428,7 +1428,7 @@ parser.add_argument(
 parser.add_argument(
     '--out-dir',
     type=str,
-    default='./output',
+    default='./output/nuscenes_qa_gen',
     required=False,
     help='name of info pkl')
 parser.add_argument('--extra-tag', type=str, default='nuscenes')

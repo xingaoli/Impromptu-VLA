@@ -17,8 +17,8 @@ def plot_images_vertical(image_paths, output_path="vertical_collage.png"):
     output_path: 输出图片的保存路径
     """
     # 如果图片数量超过8张，随机选择8张
-    if len(image_paths) > 8:
-        selected_paths = random.sample(image_paths, 8)
+    if len(image_paths) > 6:
+        selected_paths = random.sample(image_paths, 6)
     else:
         selected_paths = image_paths
 
@@ -33,8 +33,8 @@ def plot_images_vertical(image_paths, output_path="vertical_collage.png"):
 
     # 替换为横排布局（2行4列）
     rows = 2
-    cols = 4
-    fig, axes = plt.subplots(rows, cols, figsize=(15, 8))
+    cols = 3
+    fig, axes = plt.subplots(rows, cols, figsize=(15, 8), constrained_layout=True)
 
     # 替换为展平axes数组
     axes = axes.flatten()
@@ -52,7 +52,8 @@ def plot_images_vertical(image_paths, output_path="vertical_collage.png"):
                 img = np.array(img_pil)
 
             ax.imshow(img)
-            ax.set_title(f"image {i+1}", fontsize=12)
+            ax.set_aspect('auto')
+            # ax.set_title(f"image {i+1}", fontsize=12)
             ax.axis('off')  # 关闭坐标轴
 
         except Exception as e:
@@ -62,8 +63,11 @@ def plot_images_vertical(image_paths, output_path="vertical_collage.png"):
                    ha='center', va='center', transform=ax.transAxes, fontsize=10)
             ax.axis('off')
 
-    # 替换为（增加更多间距）
-    plt.tight_layout(pad=3.0)
+    # # 替换为（增加更多间距）
+    # plt.tight_layout(pad=0.5)
+
+    #  # ✅ 新增：精确控制子图间距
+    # plt.subplots_adjust(hspace=0.05, wspace=0.05)
 
     # 隐藏多余的子图（如果图片不足8张）
     for i in range(len(selected_paths), rows * cols):
@@ -89,8 +93,8 @@ if __name__ == "__main__":
     merge_list = json.load(open("output/qa_generate/cluster_merge_list.json", "r"))
 
     for k, v in merge_list.items():
-        sample_idx = random.sample(v, 8)
+        sample_idx = random.sample(v, 6)
         images_path_sample_list = [images_path_list[i][0] for i in sample_idx]
         # 调用函数
-        plot_images_vertical(images_path_sample_list, f"output/vis/1117-2/cluster_{k}_show.png")
+        plot_images_vertical(images_path_sample_list, f"output/vis/1127-1/cluster_{k}_show.png")
         plt.close()
