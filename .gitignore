@@ -19,6 +19,7 @@ trash/
 
 .idea
 ckpts
+cache
 data
 extra_package
 output
