@@ -18,8 +18,15 @@ ImpromptuData
 trash/
 
 .idea
-cache
 ckpts
 data
 extra_package
 output
+
+# Local config files (use .example files as templates)
+scripts/data_extract.sh
+scripts/inference_sglang.sh
+scripts/inference_vllm.sh
+train/inference_scripts/infer.yaml
+train/inference_scripts/sglang_infer.py
+train/inference_scripts/vllm_infer.py
