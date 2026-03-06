@@ -5,12 +5,14 @@ MAX_RETRIES=9999
 RETRY_COUNT=0
 
 # 目标下载路径
-LOCAL_DIR="./ckpt"
+LOCAL_DIR="/home/xingao/code/Alpamayo/ckpts/Alpamayo-R1-10B"
 
 # 下载命令
-# DOWNLOAD_CMD="huggingface-cli download aaaaaap/unstructed --repo-type model --local-dir $LOCAL_DIR"
+# DOWNLOAD_CMD="huggingface-cli download Qwen/Qwen2.5-VL-72B-Instruct-AWQ --repo-type model --local-dir $LOCAL_DIR"
 
-DOWNLOAD_CMD="python tools/download.py"
+DOWNLOAD_CMD="modelscope download --model nv-community/Alpamayo-R1-10B  --local_dir $LOCAL_DIR"
+
+# DOWNLOAD_CMD="python tools/download.py"
 
 # 循环下载，直到成功或达到最大重试次数
 while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do

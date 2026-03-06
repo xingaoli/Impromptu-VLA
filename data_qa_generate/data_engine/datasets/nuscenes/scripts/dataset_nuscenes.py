@@ -7,10 +7,10 @@ import pickle
 from tqdm import tqdm
 from nuscenes import NuScenes
 from nuscenes.can_bus.can_bus_api import NuScenesCanBus
-from p_tqdm import p_map
+# from p_tqdm import p_map
 from torch.utils.data import Dataset
 from data_engine.datasets.nuscenes.loaders.mmdet3d_plugin.nuscenes_3d import build_nuscenes_3d
-from data_engine.common_misc.external_helpers.openai_query import construct_external_query
+# from data_engine.common_misc.external_helpers.openai_query import construct_external_query
 from data_engine.datasets.nuscenes.loaders.pipelines import *
 
 PIPELINES = {
@@ -80,12 +80,12 @@ class VLMNuScenes(Dataset):
             self.length = min(self.length, length)
 
         self.pipelines = []
-        self.external_helper = construct_external_query(
-            "Qwen/Qwen2.5-VL-72B-Instruct")
+        # self.external_helper = construct_external_query(
+        #     "Qwen/Qwen2.5-VL-72B-Instruct")
         for pipeline in pipelines:
             if pipeline["type"] in PIPELINES:
                 self.pipelines.append(PIPELINES[pipeline["type"]](
-                    nuscenes=self.nuscenes_3d, **pipeline, external_helper=self.external_helper, can_bus=self.nusc_can_bus))
+                    nuscenes=self.nuscenes_3d, **pipeline, external_helper=None, can_bus=self.nusc_can_bus))
             else:
                 raise ValueError("Pipeline {} not found".format(pipeline))
         self.container_out_key_comb = container_out_key_comb
@@ -247,6 +247,7 @@ class VLMNuScenes(Dataset):
 
         # evaluate every single prediction
         for idx in range(len(self)):
+        # for idx in range(2):
             pred = predicted_data[idx]
 
             container_in = self.nuscenes[idx]

@@ -199,3 +199,4 @@ scripts/inference_vllm.sh
 train/inference_scripts/infer.yaml
 train/inference_scripts/sglang_infer.py
 train/inference_scripts/vllm_infer.py
+*.pkl
